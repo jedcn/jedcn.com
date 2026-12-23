@@ -14,4 +14,11 @@ Then visit http://localhost:8000.
 
 ## Deploy
 
-Deploying is kept separate from this repo. Any static host can serve `index.html` as-is.
+Deploy credentials must be placed in a file named `~/.jedcn.com.rc`:
+
+```shell
+DEPLOY_HOST=the-server-where-jedcn.com-is-hosted
+DEPLOY_USER=the-user-that-can-rsync-into-DEPLOY_HOST
+```
+
+Once this is created, run `./scripts/deploy.sh`.
