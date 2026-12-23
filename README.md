@@ -1,33 +1,17 @@
 # jedcn.com
 
-Static site. Middleman.
+The source for jedcn.com: one static `index.html` with inline CSS. It has no build step and no dependencies.
 
-NPM is here for the `scripts`.
+## Preview
 
-## Getting Started
-
-### Preview and LiveReload
-
-* `npm start`
-* Visit http://localhost:4567
-
-### Build
-
-* `npm run build`
-
-### Deploy
-
-Deploy credentials must be placed in a file named `~/.jedcn.com.rc`:
+Open `index.html` in a browser, or serve it locally:
 
 ```shell
-DEPLOY_HOST=the-server-where-jedcn.com-is-hosted
-DEPLOY_USER=the-user-that-can-rsync-into-DEPLOY_HOST
+python3 -m http.server 8000
 ```
 
-Once this is created, run `npm run build-and-deploy`.
+Then visit http://localhost:8000.
 
-## Setup
+## Deploy
 
-### Directory Structure
-
-https://middlemanapp.com/basics/directory-structure/
+Deploying is kept separate from this repo. Any static host can serve `index.html` as-is.
