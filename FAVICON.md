@@ -1,6 +1,6 @@
 # Favicon
 
-The site's favicon is a white lowercase "jn" on a blue (`#0969da`) rounded square. The blue is the link color from `index.html`. It reads on both light and dark browser tabs, so there is no separate dark-mode version.
+The site's favicon is a white lowercase "jn" on a blue (`#0969da`) rounded square. The blue is the link color from `style.css`. It reads on both light and dark browser tabs, so there is no separate dark-mode version.
 
 ## Files
 

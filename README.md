@@ -1,6 +1,6 @@
 # jedcn.com
 
-The source for jedcn.com: one static page with inline CSS. It has no build step and no dependencies.
+The source for jedcn.com: one static page and a few supporting files. It has no build step and no dependencies.
 
 Everything in `public/` is the site, and it's uploaded as-is. Everything else (this README, `FAVICON.md`, the `justfile` and `scripts/`) stays in the repo.
 
