@@ -4,8 +4,8 @@ default:
 
 # Serve the site locally at http://localhost:8000
 preview:
-    python3 -m http.server 8000
+    python3 -m http.server 8000 --directory public
 
-# Sync the site to the server with rsync (needs ~/.jedcn.com.rc)
-deploy:
-    ./scripts/deploy.sh
+# Make the server match public/ exactly (deletes anything else there). Try: just deploy --dry-run
+deploy *args:
+    ./scripts/deploy.sh {{args}}

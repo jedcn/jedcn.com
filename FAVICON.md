@@ -4,13 +4,13 @@ The site's favicon is a white lowercase "jn" on a blue (`#0969da`) rounded squar
 
 ## Files
 
-| File | Size | Used by |
+| File (in `public/`) | Size | Used by |
 |---|---|---|
 | `icon.svg` | scalable | Modern browsers. This is the source drawing. |
 | `favicon.ico` | 32×32 | Older browsers and tools that request `/favicon.ico` directly, whether or not the page links to it. It has transparent rounded corners. |
 | `apple-touch-icon.png` | 180×180 | iPhone and iPad home screens. It is a full square with no transparency, because iOS rounds the corners itself. |
 
-`index.html` links all three:
+`public/index.html` links all three:
 
 ```html
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -46,7 +46,7 @@ Run these from the repo root:
 mkdir -p tmp-favicon && cd tmp-favicon
 
 # 1. Render a square-cornered copy of the SVG at 1024px
-sed 's/rx="7"/rx="0"/' ../icon.svg > square.svg
+sed 's/rx="7"/rx="0"/' ../public/icon.svg > square.svg
 qlmanage -t -s 1024 -o . square.svg
 
 # 2. Build apple-touch-icon.png and favicon.ico from that render
@@ -56,14 +56,14 @@ from PIL import Image, ImageDraw
 src = Image.open('square.svg.png').convert('RGB')
 
 # 180x180, square, no transparency
-src.resize((180, 180), Image.LANCZOS).save('../apple-touch-icon.png', optimize=True)
+src.resize((180, 180), Image.LANCZOS).save('../public/apple-touch-icon.png', optimize=True)
 
 # 32x32 with transparent rounded corners (radius 7 on the 32 grid = 224 at 1024px)
 big = src.convert('RGBA')
 mask = Image.new('L', big.size, 0)
 ImageDraw.Draw(mask).rounded_rectangle((0, 0, 1023, 1023), radius=7 * 32, fill=255)
 big.putalpha(mask)
-big.resize((32, 32), Image.LANCZOS).save('../favicon.ico', sizes=[(32, 32)])
+big.resize((32, 32), Image.LANCZOS).save('../public/favicon.ico', sizes=[(32, 32)])
 EOF
 
 cd .. && rm -rf tmp-favicon

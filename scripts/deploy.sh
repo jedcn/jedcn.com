@@ -1,10 +1,14 @@
 #!/bin/bash
-
-echo "Syncing with jedcn.com.."
-
 #
-# When you run `npm run build` the static site ends up here:
-LOCAL_BUILD_DIR='build/'
+# Make /home/public on the server an exact copy of public/ in this repo.
+#
+# Files on the server that are not in public/ are DELETED.
+#
+# Extra arguments are passed to rsync. Preview without changing anything:
+#
+#   ./scripts/deploy.sh --dry-run
+#
+set -euo pipefail
 
 #
 # This file isn't checked into source control. It contains lines like:
@@ -12,15 +16,15 @@ LOCAL_BUILD_DIR='build/'
 # DEPLOY_HOST=the-server-where-jedcn.com-is-hosted
 # DEPLOY_USER=the-user-that-can-rsync-into-DEPLOY_HOST
 source ~/.jedcn.com.rc
+: "${DEPLOY_HOST:?DEPLOY_HOST must be set in ~/.jedcn.com.rc}"
+: "${DEPLOY_USER:?DEPLOY_USER must be set in ~/.jedcn.com.rc}"
 
-DEPLOY_HOST_DIR=/home/public
+# public/ in this repo, wherever the script is run from. The trailing slash
+# means "the contents of public/", not the folder itself.
+LOCAL_DIR="$(cd "$(dirname "$0")/.." && pwd)/public/"
+DEPLOY_HOST_DIR=/home/public/
 
-#
-# This command will make DEPLOY_HOST_DIR contain the same files as
-# LOCAL_BUILD_DIR
+echo "Syncing $LOCAL_DIR to $DEPLOY_HOST:$DEPLOY_HOST_DIR"
 
-#
-# If you want to experiment with changes, add "--dry-run" to be sure
-# it is working as you expect.
-#
-rsync --verbose -r $LOCAL_BUILD_DIR $DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_HOST_DIR
+rsync --verbose --archive --compress --delete --exclude=.DS_Store "$@" \
+  "$LOCAL_DIR" "$DEPLOY_USER@$DEPLOY_HOST:$DEPLOY_HOST_DIR"
